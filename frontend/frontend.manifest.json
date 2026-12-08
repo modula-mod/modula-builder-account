@@ -1,0 +1,472 @@
+{
+  "$schema": "https://modula.digital/schemas/product-standard/1.0/frontend.schema.json",
+  "accessibility": {
+    "declaration": "host-baseline-with-product-semantics",
+    "keyboardNavigation": true,
+    "reduceMotion": true,
+    "scalableText": true,
+    "screenReader": true
+  },
+  "actions": [
+    {
+      "family": "route.open",
+      "id": "openPublishers",
+      "label": "Open publishers",
+      "route": "/publishers"
+    },
+    {
+      "family": "route.open",
+      "id": "openGrants",
+      "label": "Open signing grants",
+      "route": "/grants"
+    },
+    {
+      "family": "route.open",
+      "id": "openSettings",
+      "label": "Open builder account settings",
+      "route": "/settings"
+    },
+    {
+      "family": "settings.update",
+      "id": "saveSettings",
+      "inputBinding": "accountSettings",
+      "label": "Save settings"
+    }
+  ],
+  "capabilities": {
+    "optional": [],
+    "required": []
+  },
+  "entry": "home",
+  "frontendSchemaVersion": "1.0.0",
+  "hostRuntime": {
+    "versionRange": ">=1.0.0 <2.0.0"
+  },
+  "mode": "declarative",
+  "mpsVersion": "1.0",
+  "navigation": {
+    "backBehavior": "host",
+    "rootView": "home",
+    "tabs": [
+      {
+        "id": "home",
+        "label": "Builder Account",
+        "viewId": "home"
+      },
+      {
+        "id": "publishers",
+        "label": "Publishers",
+        "viewId": "publishers"
+      },
+      {
+        "id": "grants",
+        "label": "Signing grants",
+        "viewId": "grants"
+      },
+      {
+        "id": "settings",
+        "label": "Builder Account settings",
+        "viewId": "settings"
+      }
+    ]
+  },
+  "platformRequirements": {
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ]
+  },
+  "productId": "digital.modula.builder-account",
+  "releaseVersion": "1.0.0",
+  "routes": [
+    {
+      "path": "/",
+      "viewId": "home"
+    },
+    {
+      "path": "/publishers",
+      "viewId": "publishers"
+    },
+    {
+      "path": "/grants",
+      "viewId": "grants"
+    },
+    {
+      "path": "/settings",
+      "viewId": "settings"
+    }
+  ],
+  "schema": "modula.frontend.1.0",
+  "settings": {
+    "viewId": "settings"
+  },
+  "views": [
+    {
+      "id": "home",
+      "kind": "dashboard",
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "text": "Your Builder Programme account: enrolment and programme standing, your publishers and namespaces, and your signing grants.",
+                "type": "text"
+              },
+              {
+                "text": "Read only - this module shows your account state from the server and changes nothing.",
+                "type": "text",
+                "variant": "subtitle"
+              }
+            ],
+            "text": "Builder Account",
+            "type": "section"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "action": "openPublishers",
+                    "children": [
+                      {
+                        "text": "Publishers",
+                        "type": "text",
+                        "variant": "title"
+                      },
+                      {
+                        "text": "Your publishers, their namespaces and verification status.",
+                        "type": "text",
+                        "variant": "subtitle"
+                      }
+                    ],
+                    "type": "row"
+                  },
+                  {
+                    "action": "openGrants",
+                    "children": [
+                      {
+                        "text": "Signing grants",
+                        "type": "text",
+                        "variant": "title"
+                      },
+                      {
+                        "text": "Your grants, their states and validity windows. Display only.",
+                        "type": "text",
+                        "variant": "subtitle"
+                      }
+                    ],
+                    "type": "row"
+                  },
+                  {
+                    "action": "openSettings",
+                    "children": [
+                      {
+                        "text": "Settings",
+                        "type": "text",
+                        "variant": "title"
+                      },
+                      {
+                        "text": "Builder Account settings.",
+                        "type": "text",
+                        "variant": "subtitle"
+                      }
+                    ],
+                    "type": "row"
+                  }
+                ],
+                "type": "stack"
+              }
+            ],
+            "text": "Account",
+            "type": "section"
+          },
+          {
+            "children": [
+              {
+                "action": "openPublishers",
+                "text": "Open publishers",
+                "type": "button"
+              }
+            ],
+            "text": "Publishers",
+            "type": "section"
+          }
+        ],
+        "type": "stack"
+      },
+      "states": {
+        "empty": {
+          "text": "Nothing here yet",
+          "type": "emptyState"
+        },
+        "error": {
+          "text": "Something went wrong",
+          "type": "errorState"
+        },
+        "loading": {
+          "text": "Loading...",
+          "type": "loadingState"
+        }
+      },
+      "title": "Builder Account"
+    },
+    {
+      "bindings": [
+        {
+          "id": "publishers",
+          "query": {
+            "limit": 50
+          },
+          "recordType": "publisher",
+          "source": "record.query"
+        }
+      ],
+      "id": "publishers",
+      "kind": "collection",
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "text": "Your publishers, their namespaces and verification status.",
+                "type": "text",
+                "variant": "subtitle"
+              },
+              {
+                "binding": "publishers",
+                "children": [
+                  {
+                    "binding": "publishers",
+                    "children": [
+                      {
+                        "binding": "publishers",
+                        "type": "text",
+                        "valuePath": "displayName",
+                        "variant": "title"
+                      },
+                      {
+                        "binding": "publishers",
+                        "type": "text",
+                        "valuePath": "publisherId",
+                        "variant": "subtitle"
+                      },
+                      {
+                        "binding": "publishers",
+                        "type": "text",
+                        "valuePath": "status",
+                        "variant": "subtitle"
+                      },
+                      {
+                        "binding": "publishers",
+                        "type": "text",
+                        "valuePath": "verificationStatus",
+                        "variant": "subtitle"
+                      }
+                    ],
+                    "type": "recordRow"
+                  }
+                ],
+                "type": "recordList"
+              }
+            ],
+            "text": "Publishers",
+            "type": "section"
+          }
+        ],
+        "type": "stack"
+      },
+      "states": {
+        "empty": {
+          "text": "Nothing here yet",
+          "type": "emptyState"
+        },
+        "error": {
+          "text": "Something went wrong",
+          "type": "errorState"
+        },
+        "loading": {
+          "text": "Loading...",
+          "type": "loadingState"
+        }
+      },
+      "title": "Publishers"
+    },
+    {
+      "bindings": [
+        {
+          "id": "signingGrants",
+          "query": {
+            "limit": 50
+          },
+          "recordType": "signing-grant",
+          "source": "record.query"
+        }
+      ],
+      "id": "grants",
+      "kind": "collection",
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "text": "Your grants, their states and validity windows.",
+                "type": "text",
+                "variant": "subtitle"
+              },
+              {
+                "binding": "signingGrants",
+                "children": [
+                  {
+                    "binding": "signingGrants",
+                    "children": [
+                      {
+                        "binding": "signingGrants",
+                        "type": "text",
+                        "valuePath": "productId",
+                        "variant": "title"
+                      },
+                      {
+                        "binding": "signingGrants",
+                        "type": "text",
+                        "valuePath": "state",
+                        "variant": "subtitle"
+                      },
+                      {
+                        "binding": "signingGrants",
+                        "type": "text",
+                        "valuePath": "validFrom",
+                        "variant": "subtitle"
+                      },
+                      {
+                        "binding": "signingGrants",
+                        "type": "text",
+                        "valuePath": "validUntil",
+                        "variant": "subtitle"
+                      },
+                      {
+                        "binding": "signingGrants",
+                        "type": "text",
+                        "valuePath": "publisherId",
+                        "variant": "subtitle"
+                      }
+                    ],
+                    "type": "recordRow"
+                  }
+                ],
+                "type": "recordList"
+              }
+            ],
+            "text": "Signing grants",
+            "type": "section"
+          }
+        ],
+        "type": "stack"
+      },
+      "states": {
+        "empty": {
+          "text": "Nothing here yet",
+          "type": "emptyState"
+        },
+        "error": {
+          "text": "Something went wrong",
+          "type": "errorState"
+        },
+        "loading": {
+          "text": "Loading...",
+          "type": "loadingState"
+        }
+      },
+      "title": "Signing grants"
+    },
+    {
+      "bindings": [
+        {
+          "id": "accountSettings",
+          "source": "installation"
+        }
+      ],
+      "id": "settings",
+      "kind": "settings",
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "binding": "accountSettings",
+                    "field": {
+                      "id": "listPageSize",
+                      "label": "List page size (5-100)",
+                      "type": "text",
+                      "validation": {
+                        "pattern": "^[0-9]+$"
+                      }
+                    },
+                    "type": "field"
+                  }
+                ],
+                "text": "Lists",
+                "type": "section"
+              },
+              {
+                "children": [
+                  {
+                    "binding": "accountSettings",
+                    "field": {
+                      "id": "displayDensity",
+                      "label": "How dense the lists render",
+                      "options": [
+                        {
+                          "label": "Comfortable",
+                          "value": "comfortable"
+                        },
+                        {
+                          "label": "Compact",
+                          "value": "compact"
+                        }
+                      ],
+                      "type": "singleSelect"
+                    },
+                    "type": "field"
+                  }
+                ],
+                "text": "Display",
+                "type": "section"
+              },
+              {
+                "children": [
+                  {
+                    "text": "Save applies the settings above to this installation.",
+                    "type": "text"
+                  },
+                  {
+                    "action": "saveSettings",
+                    "text": "Save settings",
+                    "type": "button"
+                  }
+                ],
+                "text": "Save",
+                "type": "section"
+              }
+            ],
+            "type": "section"
+          }
+        ],
+        "type": "stack"
+      },
+      "states": {
+        "error": {
+          "text": "Something went wrong",
+          "type": "errorState"
+        },
+        "loading": {
+          "text": "Loading...",
+          "type": "loadingState"
+        }
+      },
+      "title": "Builder Account settings"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Builder Account icon: a person mark inside a ring on a dark tile">
+  <rect width="1024" height="1024" rx="224" fill="#0b0b10"/>
+  <circle cx="512" cy="512" r="288" fill="none" stroke="#ffffff" stroke-width="48"/>
+  <circle cx="512" cy="424" r="96" fill="#ffffff"/>
+  <path d="M340 692c28-96 96-144 172-144s144 48 172 144" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round"/>
+</svg>

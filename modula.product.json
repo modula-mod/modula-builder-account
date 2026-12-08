@@ -1,0 +1,83 @@
+{
+  "$schema": "https://modula.digital/schemas/product-standard/1.0/product.schema.json",
+  "dependencies": [
+    {
+      "id": "digital.modula.builder",
+      "kind": "required",
+      "type": "product",
+      "versionRange": "^1.0.0"
+    }
+  ],
+  "frontend": {
+    "mode": "declarative",
+    "artifact": {
+      "path": "frontend/frontend.manifest.json",
+      "mediaType": "application/vnd.modula.frontend+json",
+      "sha256": "6c9cdd85b0640b128b9372838be0a7986d7b33bcc41eefe385fc554d1f1a421d",
+      "schemaVersion": "1.0.0",
+      "entryView": "home"
+    }
+  },
+  "identity": {
+    "aliases": [],
+    "description": "Your Builder Programme account: enrolment and programme standing, your publishers and namespaces, and your signing grants, read only and straight from the server. Requires Builder.",
+    "displayName": "Builder Account",
+    "id": "digital.modula.builder-account",
+    "kind": "module",
+    "slug": "builder-account",
+    "status": "beta",
+    "subtitle": "Your Builder Programme account.",
+    "version": "1.0.0",
+    "visibility": "beta"
+  },
+  "licence": {
+    "declaredByPublisher": true,
+    "evidence": [
+      "LICENSE"
+    ],
+    "spdx": "LicenseRef-Modula-First-Party"
+  },
+  "presentation": {
+    "icon": {
+      "alt": "Builder Account icon",
+      "developmentAsset": false,
+      "height": 1024,
+      "mediaType": "image/svg+xml",
+      "path": "assets/icon.svg",
+      "role": "product.icon",
+      "sha256": "f11ebcb8df70a6de69e23e4ee489c9108c26c366c7d032fe524976dbb201acdf",
+      "width": 1024
+    }
+  },
+  "productStandard": "1.0",
+  "publisher": {
+    "displayName": "Modula",
+    "id": "modula",
+    "supportUrl": "https://modula.digital/support",
+    "website": "https://modula.digital"
+  },
+  "release": {
+    "builder": "modula-product-release",
+    "channel": "founder-alpha",
+    "notes": "Builder Account 1.0.0 - your Builder Programme account as a first-party module: programme standing, publishers and namespaces, and signing grants, read only. Requires Builder 1.0.0.",
+    "provenance": {
+      "frontendCommit": "0000000000000000000000000000000000000000",
+      "frontendSha256": "6c9cdd85b0640b128b9372838be0a7986d7b33bcc41eefe385fc554d1f1a421d",
+      "manifestSha256": "4de3ae6977f1bc6c0dd15564de442f2216d8a755aef0eed5aebb9cdb168e8760",
+      "sourceCommit": "0000000000000000000000000000000000000000"
+    }
+  },
+  "schema": "modula.product.1.0",
+  "security": {
+    "arbitraryRemoteCode": "forbidden-by-default",
+    "baseline": "mps-1.0",
+    "crossProductDatabaseAccess": "forbidden",
+    "rawUserBearerForwarding": "forbidden"
+  },
+  "source": {
+    "commit": "387bbe36493eedba054600e68b4d4b6eb5479e4c",
+    "manifestPath": "modula.product.json",
+    "provider": "github",
+    "repository": "modula-mod/modula-builder-account"
+  }
+}
